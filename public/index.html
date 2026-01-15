@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Realtime Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- JOIN -->
+    <section id="join" class="card">
+      <h1>Realtime Chat</h1>
+
+      <form id="joinForm">
+        <label>Jméno</label>
+        <input id="name" placeholder="např. Matyáš" required />
+
+        <label>Místnost</label>
+        <input id="room" placeholder="např. 4D" required />
+
+        <button type="submit">Připojit</button>
+      </form>
+
+      <p class="hint">Stejná místnost = společný chat.</p>
+    </section>
+
+    <!-- CHAT -->
+    <section id="chat" class="card hidden">
+      <div class="topbar">
+        <div>
+          <div class="title">Chat</div>
+          <div id="roomInfo" class="subtitle">—</div>
+        </div>
+        <button id="leaveBtn" class="ghost">Odejít</button>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="msgForm" class="composer">
+        <input id="msg" autocomplete="off" placeholder="Napiš zprávu..." />
+        <button type="submit">Odeslat</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
